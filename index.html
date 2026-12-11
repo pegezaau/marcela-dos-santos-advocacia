@@ -43,8 +43,11 @@ nav a:hover{color:var(--vinho)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
 .provas{display:flex;flex-wrap:wrap;gap:10px}
 .provas span{background:var(--branco);border:1px solid var(--linha);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:700;color:var(--vinho2)}
-.hero-foto{position:relative}
-.hero-foto img{border-radius:220px 220px 24px 24px;border:6px solid var(--branco);box-shadow:0 24px 50px rgba(51,35,31,.18);aspect-ratio:3/4;object-fit:cover;width:100%}
+.hero-foto{max-width:440px;margin:0 auto;width:100%}
+.hero-foto-visual{position:relative}
+.hero-foto .arco{position:absolute;inset:6% 4% 0 4%;border-radius:999px 999px 28px 28px;background:linear-gradient(180deg,var(--vinho),var(--vinho2))}
+.hero-foto .anel{position:absolute;inset:2.5% 0 0 0;border-radius:999px 999px 32px 32px;border:2px solid var(--dourado);opacity:.55;pointer-events:none}
+.hero-foto img{position:relative;display:block;width:88%;height:auto;margin:0 auto;padding-top:7%;filter:drop-shadow(0 24px 34px rgba(51,35,31,.28))}
 .hero-card{margin-top:18px;background:var(--vinho);color:var(--creme2);border-radius:18px;padding:20px 24px}
 .hero-card p{font-family:'Fraunces',serif;font-size:19px;line-height:1.4}
 .hero-card small{display:block;margin-top:8px;font-size:13px;opacity:.85}
@@ -111,6 +114,17 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
   .brand b{font-size:16px}
   .area{grid-template-columns:48px 1fr}
 }
+/* --- reveal on scroll --- */
+.js .reveal,.js .reveal-grupo>*{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.js .reveal.visivel,.js .reveal-grupo.visivel>*{opacity:1;transform:none}
+.js .reveal-grupo.visivel>*:nth-child(2){transition-delay:.09s}
+.js .reveal-grupo.visivel>*:nth-child(3){transition-delay:.18s}
+.js .reveal-grupo.visivel>*:nth-child(4){transition-delay:.27s}
+.js .reveal-grupo.visivel>*:nth-child(5){transition-delay:.36s}
+@media (prefers-reduced-motion:reduce){
+  .js .reveal,.js .reveal-grupo>*{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
 </style>
 </head>
 <body>
@@ -134,7 +148,7 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
 <main id="inicio">
   <div class="hero">
     <div class="wrap hero-grid">
-      <div>
+      <div class="reveal">
         <p class="eyebrow">Direito Previdenciário · Blumenau/SC</p>
         <h1>Especialista em benefícios previdenciários, com atendimento próximo de você.</h1>
         <p class="lead">Cuido de aposentadoria, auxílio-doença, BPC/LOAS e benefícios negados pelo INSS. Você fala direto comigo, entende cada etapa do seu caso e sabe exatamente qual é o próximo passo.</p>
@@ -148,8 +162,12 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
           <span>Atendimento com agendamento</span>
         </div>
       </div>
-      <div class="hero-foto">
-        <img src="foto-marcela.svg" alt="Dra. Marcela dos Santos, advogada previdenciária em Blumenau">
+      <div class="hero-foto reveal">
+        <div class="hero-foto-visual">
+          <div class="arco" aria-hidden="true"></div>
+          <div class="anel" aria-hidden="true"></div>
+          <img src="foto-recortada.svg" alt="Dra. Marcela dos Santos, advogada previdenciária em Blumenau" width="720" height="925">
+        </div>
         <div class="hero-card">
           <p>“Cuido de aposentadoria, auxílio-doença e benefícios negados pelo INSS.”</p>
           <small>Dra. Marcela dos Santos, OAB/SC 24.476</small>
@@ -158,7 +176,7 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
     </div>
   </div>
 
-  <div class="faixa">
+  <div class="faixa reveal">
     <div class="wrap">
       <span>Aposentadorias</span>
       <span>Auxílio-doença</span>
@@ -170,12 +188,12 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
 
   <section>
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">Quando procurar ajuda</p>
         <h2>O INSS negou, demorou ou você não sabe por onde começar?</h2>
         <p>Muita gente perde tempo e dinheiro por não saber qual benefício pedir, quais documentos reunir ou como recorrer de uma negativa. Com a orientação certa, você decide com segurança.</p>
       </div>
-      <div class="cards">
+      <div class="cards reveal-grupo">
         <div class="card">
           <div class="ico">📄</div>
           <h3>Benefício negado pelo INSS</h3>
@@ -197,28 +215,28 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
 
   <section class="areas" id="areas">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">Áreas de atuação</p>
         <h2>Como posso ajudar você</h2>
         <p>Atuação focada no Direito Previdenciário, com atendimento também nas áreas cível, de família e do consumidor.</p>
       </div>
-      <div class="area">
+      <div class="area reveal">
         <span class="num">01</span>
         <div><h3>Aposentadorias</h3><p>Planejamento e pedido de aposentadoria, com análise do seu tempo de contribuição e da regra mais vantajosa para você.</p></div>
       </div>
-      <div class="area">
+      <div class="area reveal">
         <span class="num">02</span>
         <div><h3>Auxílio-doença</h3><p>Pedido e acompanhamento do benefício para quem está temporariamente incapaz de trabalhar por motivo de saúde.</p></div>
       </div>
-      <div class="area">
+      <div class="area reveal">
         <span class="num">03</span>
         <div><h3>BPC/LOAS</h3><p>Benefício assistencial para idosos e pessoas com deficiência em situação de vulnerabilidade, com orientação sobre os requisitos.</p></div>
       </div>
-      <div class="area">
+      <div class="area reveal">
         <span class="num">04</span>
         <div><h3>Benefícios negados</h3><p>Análise da negativa do INSS, recurso administrativo e ação judicial quando o seu direito não é reconhecido.</p></div>
       </div>
-      <div class="area">
+      <div class="area reveal">
         <span class="num">05</span>
         <div><h3>Cível, família e consumidor</h3><p>Atendimento também em questões cíveis, de família e de defesa do consumidor, com a mesma atenção ao seu caso.</p></div>
       </div>
@@ -228,10 +246,10 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
 
   <section class="sobre" id="sobre">
     <div class="wrap sobre-grid">
-      <div class="sobre-foto">
+      <div class="sobre-foto reveal">
         <img src="foto-marcela.svg" alt="Dra. Marcela dos Santos em seu escritório em Blumenau">
       </div>
-      <div>
+      <div class="reveal">
         <p class="eyebrow">Sobre a advogada</p>
         <h2>Olá, sou a Dra. Marcela dos Santos.</h2>
         <p>Sou advogada em Blumenau, especialista em benefícios previdenciários. Atendo no meu escritório no Centro da cidade, com agendamento pelo WhatsApp, para que você seja recebido com tempo e atenção.</p>
@@ -249,12 +267,12 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
 
   <section class="dif">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="sec-head reveal">
         <p class="eyebrow">Diferenciais</p>
         <h2>Atendimento pensado para você</h2>
         <p>Benefício previdenciário mexe com a sua renda e com a sua tranquilidade. Por isso, o atendimento é direto, claro e sem enrolação.</p>
       </div>
-      <div class="cards">
+      <div class="cards reveal-grupo">
         <div class="card">
           <div class="ico">🎯</div>
           <h3>Foco em previdenciário</h3>
@@ -275,7 +293,7 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
   </section>
 
   <section class="cta-final">
-    <div class="wrap">
+    <div class="wrap reveal">
       <p class="eyebrow">Primeiro passo</p>
       <h2>Quer saber se você tem direito a um benefício?</h2>
       <p>Chame no WhatsApp, conte a sua situação e receba uma orientação inicial sobre o seu caso. Sem compromisso.</p>
@@ -285,7 +303,7 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
 
   <section class="contato" id="contato">
     <div class="wrap contato-grid">
-      <div>
+      <div class="reveal">
         <p class="eyebrow">Contato</p>
         <h2 style="font-size:clamp(28px,4vw,40px);font-weight:600;margin-bottom:10px">Fale com a Dra. Marcela</h2>
         <p style="color:var(--suave);font-size:17px">Atendimento com agendamento pelo WhatsApp. Preencha o formulário ao lado ou chame direto no número oficial.</p>
@@ -294,7 +312,7 @@ footer small{display:block;margin-top:6px;font-size:13.5px;opacity:.85}
         <div class="info-item"><small>Instagram</small><b>@marcela_advogada</b></div>
         <div class="info-item"><small>Registro</small><b>OAB/SC 24.476</b></div>
       </div>
-      <form id="formContato">
+      <form id="formContato" class="reveal">
         <h3>Enviar mensagem</h3>
         <p>Preencha e a mensagem chega organizada no WhatsApp da Dra. Marcela.</p>
         <label for="nome">Seu nome</label>
@@ -349,6 +367,21 @@ document.getElementById('formContato').addEventListener('submit',function(e){
   texto+=' Vim pelo site e gostaria de uma orientação.';
   window.open('https://wa.me/5547984418353?text='+encodeURIComponent(texto),'_blank');
 });
+document.documentElement.classList.add('js');
+(function(){
+  var alvos=document.querySelectorAll('.reveal,.reveal-grupo');
+  if(!('IntersectionObserver' in window)||
+     window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    alvos.forEach(function(el){el.classList.add('visivel')});
+    return;
+  }
+  var io=new IntersectionObserver(function(entradas){
+    entradas.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visivel');io.unobserve(e.target)}
+    });
+  },{threshold:.15,rootMargin:'0px 0px -40px 0px'});
+  alvos.forEach(function(el){io.observe(el)});
+})();
 </script>
 </body>
 </html>
